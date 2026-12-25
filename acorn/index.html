@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>다람쥐의 겨울 창고</title>
-<meta name="claude:search" content="다람쥐와 함께 겨울 창고에 도토리 100개를 채우고 더 높은 기록에 도전하는 팬메이드 미니게임 모음이에요. 도토리 받기, 가로세로 낱말 퍼즐, 화살 막기 세 가지 게임을 하고 그림 속 숨은 도토리 다섯 개를 찾아요. 노을 진 눈밭의 크리스마스트리 그림이 있고, 게임을 깨면 포토카드가 열려요. 다 채우면 파티 엔딩과 임명장이 나와요.">
+<meta name="claude:search" content="다람쥐와 함께 겨울 창고에 도토리 100개를 채우고 더 높은 기록에 도전하는 팬메이드 미니게임 모음이에요. 도토리 받기, 가로세로 낱말 퍼즐, 화살 막기, 방구석 선택지 게임을 하고 그림 속 숨은 도토리 다섯 개를 찾아요. 노을 진 눈밭의 크리스마스트리 그림이 있고, 도토리가 늘수록 트리 장식이 화려해지고, 다 채우면 파티 엔딩과 임명장이 나와요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{color-scheme:light;--ink:#40201a;--sub:#7a5248;--snow:#fffaf6;--sky:#f4a58a;--wine:#8f2433;--gold:#f3bd4d;--bark:#6e3b2a;--line:#ecd9cf}
@@ -30,26 +30,22 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 8px;color:#fff3dc}
 .bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--gold);transition:width .6s}
 .store p{grid-column:1/-1}
 h2{font-size:28px;line-height:1.2;margin:44px 0 14px}
-.games{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.games{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .games button{border-radius:24px;padding:18px;text-align:left;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;color:var(--ink)}
 .games svg{width:84px;height:84px}
 .games b{display:block;font-size:23px;line-height:1.2;font-weight:400}
 .games span span{display:block;font:15px/1.45 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin-top:4px}
-.g1{background:#f6c86c}.g2{background:#f3a79c}.g3{background:#a9d3dc}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
-.cards figure{margin:0;text-align:center;font-size:14px;line-height:1.4}
-.pic{aspect-ratio:55/85;border-radius:12px;display:grid;place-items:center;overflow:hidden;margin-bottom:8px;border:5px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
-.pic img{width:100%;height:100%;object-fit:cover}
-.pic svg{width:62%;height:auto;aspect-ratio:1}
-.lock .pic{background:#e9d6cb!important}
-.lock .pic svg{filter:brightness(0);opacity:.2}
-.cards b{display:block;font:18px/1.3 "Jua",sans-serif}
+.g1{background:#f6c86c}.g2{background:#f3a79c}.g3{background:#a9d3dc}.g4{background:#c5d99b}
+.deco{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px 8px;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));text-align:center;font-size:14px;line-height:1.35}
+.deco i{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 6px;border-radius:50%;background:#e9d6cb}
+.deco svg{width:40px;height:40px}
+.deco b{display:block;font:17px/1.25 "Jua",sans-serif}
+.deco li:not(.got) svg{filter:brightness(0);opacity:.2}
+.deco .got i{background:#7d2b40;box-shadow:0 0 0 4px var(--gold)}
 .eggs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
 .eggs li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .eggs svg{width:34px;height:38px;flex:none}
 .eggs li:not(.got) svg{filter:brightness(0);opacity:.18}
-.next{margin-top:44px;padding:20px;border-radius:24px;background:#a9d3dc}
-.next b{font:22px/1.3 "Jua",sans-serif;display:block}
 footer{padding:36px 0 56px;color:var(--sub);font-size:14px}
 footer button{margin-top:14px;font-size:16px}
 dialog{width:min(620px,100%);max-width:100%;max-height:100dvh;margin:auto;padding:18px 16px 22px;border:0;border-radius:28px;background:var(--snow);color:var(--ink);text-align:center}
@@ -80,6 +76,12 @@ dialog::backdrop{background:#40201acc}
 .clue b{display:block;font:17px/1.3 "Jua",sans-serif;color:var(--wine)}
 .tray{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:430px;margin:0 auto}
 .tray button{min-height:46px;padding:0;border-radius:12px;background:#f6c86c;color:var(--ink);font-size:22px;touch-action:manipulation}
+.room{display:block;width:100%;height:auto;border-radius:20px;background:#e8a878}
+#roomT{min-height:104px;padding:14px 4px 10px;display:grid;align-content:center;gap:4px}
+#roomT b{font:21px/1.3 "Jua",sans-serif;font-weight:400}
+#roomC{display:grid;gap:8px;min-height:164px;align-content:start}
+#roomC button{font-size:17px;line-height:1.25}
+.plus{color:#2c6b4c}.minus{color:#b92e3c}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 #toast{position:fixed;left:50%;top:14px;bottom:auto;pointer-events:none;translate:-50% 0;margin:0;width:max-content;max-width:calc(100% - 32px);padding:12px 22px;border:3px solid var(--gold);border-radius:22px;background:#fff;color:var(--ink);font:19px/1.35 "Jua",sans-serif;text-align:center}
 
@@ -88,11 +90,11 @@ dialog::backdrop{background:#40201acc}
 .twinkle{animation:tw 2s infinite}
 @keyframes tw{50%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.hop,.twinkle{animation:none}.bar i{transition:none}}
-@media (max-width:480px){.cards{gap:8px}.cards b{font-size:16px}.cards figure{font-size:13px}.pic{border-width:3px}}
 #santaFly{position:absolute;left:0;top:112px;z-index:2;width:min(250px,56vw);min-height:0;padding:0;background:none;border-radius:20px;animation:ride 22s linear 2s infinite both}
 #santaFly svg{display:block;width:100%;height:auto;overflow:visible}
 @keyframes ride{0%{transform:translate(-110%,50px) rotate(-5deg)}25%{transform:translate(calc(50vw - 50%),0) rotate(0)}50%,100%{transform:translate(102vw,-40px) rotate(-5deg)}}
 .arrive{position:absolute;left:0;right:0;top:38%;font:30px/1.2 "Jua",sans-serif;color:#fff3dc;text-shadow:0 2px 0 #6d2440;pointer-events:none}
+.scene,.act>svg{overflow:visible}.hero .wrap,.act h2,.act p,.act .acts{position:relative;z-index:1}.hero .wrap{pointer-events:none}
 .fall{animation:fall 9s linear infinite}
 @keyframes fall{from{translate:0 -80px}to{translate:18px 700px}}
 #d-end{width:100%;height:100dvh;max-height:none;border-radius:0;padding:18px 16px;background:linear-gradient(#6d2440,#c9565a 50%,#f7b083);color:#fff3dc;overflow:auto}
@@ -106,13 +108,11 @@ dialog::backdrop{background:#40201acc}
 .dance{animation:dance .7s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes dance{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-14px)}}
 #d-end .acts button{background:#fff3dc;color:var(--wine)}
-#prize .pic{width:min(250px,64vw);margin:12px auto;animation:show .8s cubic-bezier(.3,1.5,.5,1)}
-@keyframes show{from{transform:scale(.2) rotate(-25deg)}}
 .paper{padding:26px 18px;border-radius:18px;background:#fffaf6;color:var(--ink);border:8px double var(--gold)}
 .paper>svg{width:110px;height:110px}
 .big{font:64px/1.05 "Jua",sans-serif;color:var(--wine)}
 .paper input{width:min(260px,100%);height:50px;margin:12px 0;border:0;border-bottom:3px solid var(--gold);background:none;text-align:center;color:var(--wine);font:26px "Jua",sans-serif}
-@media (prefers-reduced-motion:reduce){#santaFly{animation:none;left:auto;right:4px;top:104px;width:110px}.fall,.rain svg,.dance,#prize .pic{animation:none}.rain{display:none}}
+@media (prefers-reduced-motion:reduce){#santaFly{animation:none;left:auto;right:4px;top:104px;width:110px}.fall,.rain svg,.dance{animation:none}.rain{display:none}}
 </style>
 </head>
 <body>
@@ -137,6 +137,17 @@ dialog::backdrop{background:#40201acc}
 <circle cx="70" cy="62" r="41" fill="#fff"/><image href="photos/santa.jpg" x="33" y="25" width="74" height="74" clip-path="url(#fc)"/>
 <path d="M34 38C34 2 84-10 102 34z" fill="#d23b3f"/><path d="M76 4q20 8 26 30H84z" fill="#a52432"/><path d="M44 18C28 6 14 18 16 38" stroke="#d23b3f" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="16" cy="45" r="10" fill="#fff"/><path d="M34 37Q68 17 104 35" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round"/>
 <path d="M2 92q12 10 34 10h60c10 0 14-6 16-16h8c2 30-12 46-30 46H28C10 132 2 114 2 92z" fill="#2c6b4c"/><path d="M8 112c4 13 10 20 22 20h60c16 0 26-10 29-28-14 12-82 18-111 8z" fill="#1f523b"/><path d="M28 132v10M88 132v10M6 143h92c14 0 20-8 19-18" stroke="#f3bd4d" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="crow" viewBox="0 0 60 60"><path d="M4 44c10-2 12-10 15-20C23 10 44 8 46 22l12 4-12 5c0 14-12 22-24 20-8 0-12-4-18-7z" fill="#3b3350"/><path d="M14 42c10 4 20 0 24-12-2 14-10 20-20 19z" fill="#57507a"/><path d="M46 21l13 5-13 5z" fill="#f3bd4d"/><circle cx="38" cy="21" r="4" fill="#fff"/><circle cx="39" cy="21" r="2" fill="#40201a"/><path d="M26 50v7M33 49v8" stroke="#f3bd4d" stroke-width="3"/></symbol>
+<symbol id="phone" viewBox="0 0 60 60"><rect x="14" y="2" width="32" height="56" rx="7" fill="#40201a"/><rect x="18" y="8" width="24" height="42" rx="2" fill="#a9d3dc"/><path d="M21 20h18v14H21z" fill="#d23b3f"/><path d="M33 20v14" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/><path d="M22 41h16" stroke="#40201a" stroke-width="3"/></symbol>
+<symbol id="orange" viewBox="0 0 60 60"><circle cx="30" cy="34" r="22" fill="#f59a35"/><path d="M42 16a22 22 0 0 1-22 38c18 0 28-18 22-38z" fill="#d9771f"/><path d="M30 13q8-10 17-6-5 10-17 6z" fill="#5f8f4a"/><circle cx="22" cy="28" r="4" fill="#ffc886"/></symbol>
+<symbol id="box" viewBox="0 0 60 60"><path d="M6 20h48v34H6z" fill="#d9a665"/><path d="M36 20h18v34H36z" fill="#bd8547"/><path d="M3 12h54v12H3z" fill="#efc488"/><path d="M26 12h9v18h-9z" fill="#fbe6c8"/></symbol>
+<symbol id="cane" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round"><path d="M16 43V17a9 9 0 0 1 18 0v4" stroke="#a52432" stroke-width="11"/><path d="M16 43V17a9 9 0 0 1 18 0v4" stroke="#fff" stroke-width="8"/><path d="M16 43V17a9 9 0 0 1 18 0v4" stroke="#d63645" stroke-width="8" stroke-linecap="butt" stroke-dasharray="5 5"/></g></symbol>
+<symbol id="bow" viewBox="0 0 48 48"><path d="M22 24l-9 20 9-4 4-14zM26 24l9 20-9-4-4-14z" fill="#c98a1f"/><path d="M24 20C2 2-2 38 24 24 50 38 46 2 24 20z" fill="#f3bd4d"/><circle cx="24" cy="22" r="5" fill="#fff0be"/></symbol>
+<symbol id="bauble" viewBox="0 0 48 48"><path d="M20 4h8v8h-8z" fill="#c98a1f"/><circle cx="24" cy="28" r="17" fill="#d23b3f"/><circle cx="18" cy="22" r="4" fill="#fff"/></symbol>
+<symbol id="bulbs" viewBox="0 0 48 48"><path d="M2 12q22 22 44 0" stroke="#8d5139" stroke-width="3" fill="none"/><circle cx="9" cy="22" r="6" fill="#ffe08a"/><circle cx="24" cy="29" r="6" fill="#ff8d74"/><circle cx="39" cy="22" r="6" fill="#8fd0c0"/></symbol>
+<symbol id="beads" viewBox="0 0 48 48"><g fill="#ffd96b"><circle cx="5" cy="14" r="5"/><circle cx="13" cy="24" r="5"/><circle cx="24" cy="29" r="5"/><circle cx="35" cy="24" r="5"/><circle cx="43" cy="14" r="5"/></g></symbol>
+<symbol id="aurora" viewBox="0 0 48 48"><path d="M2 34C12 6 22 40 46 8v14C26 46 14 20 2 46z" fill="#7fe0c0"/><path d="M2 22C14-2 24 28 46 0v8C24 38 14 8 2 32z" fill="#f0a6d8"/></symbol>
+<symbol id="spark" viewBox="0 0 60 60"><path d="M30 2l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="#ffe680"/></symbol>
 <radialGradient id="warm" cy=".45"><stop stop-color="#e89a4e"/><stop offset=".55" stop-color="#a9552c"/><stop offset="1" stop-color="#5a2718"/></radialGradient>
 <radialGradient id="glow"><stop stop-color="#ffe2a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffc77d" stop-opacity="0"/></radialGradient>
 <clipPath id="hc"><ellipse cx="360" cy="400" rx="168" ry="148"/></clipPath>
@@ -145,12 +156,12 @@ dialog::backdrop{background:#40201acc}
 
 <header class="hero"><button type="button" id="santaFly" aria-label="썰매 탄 산타 누르기"><svg viewBox="0 0 280 150" aria-hidden="true"><use href="#santaRide"/></svg></button>
 <div class="wrap"><h1>다람쥐의 겨울 창고</h1><p>도토리 100개를 모아 다람쥐의 겨울을 지켜 주세요.</p></div>
-<svg class="scene" id="scene" viewBox="0 -62 720 682" aria-label="노을 진 눈밭, 도토리 창고가 있는 커다란 크리스마스트리와 산타 모자를 쓴 다람쥐">
+<svg class="scene" id="scene" viewBox="0 -76 720 696" aria-label="노을 진 눈밭, 도토리 창고가 있는 커다란 크리스마스트리와 산타 모자를 쓴 다람쥐">
 <g fill="#fff3dc"><circle cx="70" cy="190" r="3"/><circle cx="230" cy="20" r="3"/><circle cx="500" cy="30" r="3"/><circle cx="670" cy="60" r="3"/><circle cx="560" cy="210" r="2.500"/><circle cx="190" cy="150" r="2.500"/></g>
 <circle cx="600" cy="120" r="46" fill="url(#sun)"/>
 <path d="M-900 400C-500 300-200 330 60 330S420 270 760 320 1300 300 1700 390V640H-900z" fill="#e58a7c"/>
 <path d="M-900 470C-300 380 0 420 200 410S560 380 720 410 1200 390 1700 460V640H-900z" fill="#f9cdb4"/>
-<g id="treeArt"><circle cx="360" cy="330" r="350" fill="url(#glow)"/>
+<g id="treeArt"><g id="behind"></g><circle cx="360" cy="330" r="350" fill="url(#glow)"/>
 <path d="M310 540h100v60H310z" fill="#6e3b2a"/>
 <path d="M360 210C420 350 560 460 690 530 660 560 620 560 592 548 560 584 500 586 466 566 430 594 290 594 254 566 220 586 160 584 128 548 100 560 60 560 30 530 160 460 300 350 360 210z" fill="#2c6b4c"/><path d="M360 210C420 350 560 460 690 530 660 560 620 560 592 548 560 584 500 586 466 566 450 576 430 582 410 584 520 480 440 330 360 210z" fill="#1f523b"/>
 <path d="M360 90C410 210 500 300 604 366 580 392 540 392 516 378 480 404 430 404 400 388 380 398 340 398 320 388 290 404 240 404 204 378 180 392 140 392 116 366 220 300 310 210 360 90z" fill="#35795a"/><path d="M360 90C410 210 500 300 604 366 580 392 540 392 516 378 480 404 430 404 420 392 480 330 420 200 360 90z" fill="#256047"/>
@@ -181,13 +192,14 @@ dialog::backdrop{background:#40201acc}
 <button type="button" class="g1" data-game="catch"><svg aria-hidden="true"><use href="#acorn"/></svg><span><b>도토리 받기</b><span>30초 동안 쏟아지는 도토리를 받아요. 창고가 넘쳐도 계속 쌓여요!</span><span id="r-catch"></span></span></button>
 <button type="button" class="g2" data-game="code"><svg aria-hidden="true"><use href="#puzzle"/></svg><span><b>튜링의 낱말 퍼즐</b><span>힌트를 읽고 가로세로 낱말 7개를 맞혀요. 다 풀면 25개</span><span id="r-code"></span></span></button>
 <button type="button" class="g3" data-game="guard"><svg aria-hidden="true"><use href="#helmet"/></svg><span><b>아킬레우스의 방패</b><span>페이티드 투구를 쓰고 화살을 막아요. 최대 25개</span><span id="r-guard"></span></span></button>
+<button type="button" class="g4" data-game="room"><svg aria-hidden="true"><use href="#xsq"/></svg><span><b>다람쥐의 방구석 하루</b><span>빈둥거리다 생기는 일마다 선택해요. 지켜낸 도토리는 기록에 보너스!</span><span id="r-room"></span></span></button>
 </div>
-<h2>포토카드</h2>
-<div class="cards" id="cards"></div>
+<h2>트리 꾸미기</h2>
+<p id="decoSay"></p>
+<ul class="deco" id="deco"></ul>
 <h2>숨은 도토리 <span id="eggN"></span></h2>
 <p>찾을 때마다 도토리 4개! 위쪽 그림을 잘 살펴보세요.</p>
 <ul class="eggs" id="eggs"></ul>
-<section class="next" id="next" hidden><p>다음 규원 배우님 공연</p><b id="nextT"></b><p>일정은 바뀔 수 있으니 예매처에서 한 번 더 확인해 주세요.</p></section>
 <footer><p>팬이 만든 비공식 놀이 페이지예요. 도토리는 이 기기에만 저장돼요.</p><button type="button" class="quiet" id="reset">창고 비우고 다시 하기</button></footer>
 </main>
 
@@ -204,23 +216,29 @@ dialog::backdrop{background:#40201acc}
 <div class="clock"><span id="gScore">막은 화살 0</span><span id="gLeft">남은 화살 14</span></div><div class="arena sea" id="gArena"></div>
 <div class="pads"><button type="button" data-dir="0">왼쪽</button><button type="button" data-dir="1">위</button><button type="button" data-dir="2">오른쪽</button></div></dialog>
 
-<dialog id="d-card" aria-label="포토카드"><div class="top"><h2 id="cardT"></h2><button class="quiet" data-close>닫기</button></div><div id="cardBig" style="max-width:340px;margin:auto"></div></dialog>
+<dialog id="d-room" aria-labelledby="t5"><div class="top"><h2 id="t5">다람쥐의 방구석 하루</h2><button class="quiet" data-close>닫기</button></div>
+<div class="clock"><span id="roomN"></span><span id="roomW"></span></div>
+<svg class="room" viewBox="0 0 400 240" aria-hidden="true">
+<path d="M0 184h400v56H0z" fill="#a9632b"/><path d="M0 184h400v7H0z" fill="#7a4229"/><path d="M40 0v184M120 0v184M200 0v184M280 0v184M360 0v184" stroke="#dc9665" stroke-width="3"/>
+<rect x="24" y="18" width="162" height="124" rx="8" fill="#7a4229"/><rect id="sky" x="32" y="26" width="146" height="108" fill="#a9d3dc"/><g id="orb"></g><path d="M32 112q40-18 76-6t70-6v34H32z" fill="#fff"/><path d="M50 114l12-26 12 26zM140 110l10-22 10 22z" fill="#2c6b4c"/>
+<g id="guest"></g><path d="M105 26v108M32 78h146" stroke="#7a4229" stroke-width="5"/>
+<path d="M18 14h40q4 60-30 126H18zM192 14h-40q-4 60 30 126h10z" fill="#d23b3f"/><path d="M18 14h14q4 70-8 126h-6zM192 14h-12q-4 70 6 126h6z" fill="#a52432"/><path d="M12 8h186v9H12z" fill="#7a4229"/><path d="M16 140h178v9H16z" fill="#c98b4e"/>
+<rect x="214" y="26" width="46" height="58" rx="3" fill="#fffaf6"/><use href="#apple" x="221" y="38" width="32" height="32"/><rect x="272" y="38" width="46" height="58" rx="3" fill="#fffaf6"/><use href="#helmet" x="279" y="50" width="32" height="32"/>
+<circle cx="366" cy="40" r="44" fill="url(#glow)"/><path d="M366 0v26" stroke="#7a4229" stroke-width="3"/><path d="M344 48q2-24 22-24t22 24z" fill="#f3bd4d"/>
+<ellipse cx="190" cy="222" rx="130" ry="17" fill="#d98a6a"/><g id="lazy"><use href="#sq" x="132" y="92" width="122" height="122"/></g><path d="M120 224c-8-34 26-44 46-34 16-14 44-14 58 0 26-8 46 6 42 34q-74 14-146 0z" fill="#fbe6c8"/><path d="M150 226q-2-20 16-36M196 230v-48M240 226q2-20-16-36" stroke="#e58a7c" stroke-width="7" fill="none"/>
+<path d="M66 202h50q-4 24-25 24t-25-24z" fill="#fffaf6"/><use href="#orange" x="66" y="182" width="24" height="24"/><use href="#orange" x="90" y="182" width="24" height="24"/><use href="#orange" x="78" y="172" width="24" height="24"/>
+<path d="M306 132h74v80q0 14-14 14h-46q-14 0-14-14z" fill="#fff" opacity=".35"/><g id="jar"></g><path d="M306 132h74v80q0 14-14 14h-46q-14 0-14-14z" fill="none" stroke="#fffaf6" stroke-width="4"/><path d="M300 122h86v12h-86z" fill="#c98b4e"/>
+<g id="inside"></g></svg>
+<div id="roomT" aria-live="polite"></div><div id="roomC"></div></dialog>
 
 <dialog id="d-end" aria-label="엔딩"><div class="rain" id="rain" aria-hidden="true"></div>
-<div class="act"><h2>트리에 별이 켜졌어요!</h2><p>도토리 100개로 겨울 창고가 가득 찼어요.</p><svg viewBox="0 -70 720 690" aria-hidden="true"><use href="#treeArt"/></svg><div class="acts"><button type="button" data-act="1">창고 안으로 들어가기</button></div></div>
-<div class="act" hidden><h2>다람쥐들의 크리스마스 파티</h2><p>덕분에 모두 따뜻하고 배부른 겨울을 보내요.</p><svg viewBox="0 0 520 330" aria-hidden="true"><ellipse cx="260" cy="170" rx="260" ry="165" fill="url(#glow)"/><path d="M20 40Q260 110 500 40" stroke="#6e3b2a" stroke-width="4" fill="none"/><g fill="#ffe08a"><circle cx="90" cy="60" r="10"/><circle cx="175" cy="75" r="10"/><circle cx="260" cy="79" r="10"/><circle cx="345" cy="75" r="10"/><circle cx="430" cy="60" r="10"/></g><g class="dance"><use href="#sq" x="20" y="130" width="150" height="150"/><use href="#apple" x="98" y="210" width="42" height="42"/></g><g class="dance" style="animation-delay:-.35s"><use href="#xsq" x="170" y="95" width="185" height="185"/><use href="#gold" x="272" y="196" width="48" height="53"/></g><g class="dance" style="animation-delay:-.7s"><use href="#hero2" x="350" y="130" width="150" height="150"/></g><path d="M0 290Q260 262 520 290V330H0z" fill="#fff"/><g id="spill"></g></svg><div class="acts"><button type="button" data-act="2">다람쥐가 준 선물 열기</button></div></div>
-<div class="act" hidden><h2>비밀 카드가 열렸어요!</h2><p>창고를 가득 채운 사람만 받는 선물이에요.</p><div id="prize"></div><div class="acts"><button type="button" data-act="3">임명장 받기</button></div></div>
+<div class="act"><h2>트리에 별이 켜졌어요!</h2><p>도토리 100개로 겨울 창고가 가득 찼어요.</p><svg viewBox="0 -80 720 700" aria-hidden="true"><use href="#treeArt"/></svg><div class="acts"><button type="button" data-act="1">창고 안으로 들어가기</button></div></div>
+<div class="act" hidden><h2>다람쥐들의 크리스마스 파티</h2><p>덕분에 모두 따뜻하고 배부른 겨울을 보내요.</p><svg viewBox="0 0 520 330" aria-hidden="true"><ellipse cx="260" cy="170" rx="260" ry="165" fill="url(#glow)"/><path d="M20 40Q260 110 500 40" stroke="#6e3b2a" stroke-width="4" fill="none"/><g fill="#ffe08a"><circle cx="90" cy="60" r="10"/><circle cx="175" cy="75" r="10"/><circle cx="260" cy="79" r="10"/><circle cx="345" cy="75" r="10"/><circle cx="430" cy="60" r="10"/></g><g class="dance"><use href="#sq" x="20" y="130" width="150" height="150"/><use href="#apple" x="98" y="210" width="42" height="42"/></g><g class="dance" style="animation-delay:-.35s"><use href="#xsq" x="170" y="95" width="185" height="185"/><use href="#gold" x="272" y="196" width="48" height="53"/></g><g class="dance" style="animation-delay:-.7s"><use href="#hero2" x="350" y="130" width="150" height="150"/></g><path d="M0 290Q260 262 520 290V330H0z" fill="#fff"/><g id="spill"></g></svg><div class="acts"><button type="button" data-act="2">임명장 받기</button></div></div>
 <div class="act" hidden><div class="paper"><svg aria-hidden="true"><use href="#xsq"/></svg><h2><span id="rankT"></span> 임명장</h2><input id="nick" maxlength="12" autocomplete="off" placeholder="닉네임 쓰기" aria-label="닉네임"><p>위 다람쥐는 도토리</p><p class="big"><span id="rankN"></span>개</p><p>를 모아 겨울 창고를 가득 채웠기에<br>이 임명장을 드립니다.</p><p id="endInfo" style="margin-top:12px"></p></div><p style="margin-top:12px">화면을 캡처해서 자랑해 주세요!</p><div class="acts"><button type="button" id="more">기록 더 올리기</button><button type="button" data-close>창고로 돌아가기</button></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
 
 <script>
 {
-/* 배우님 사진: 파일을 photos/ 폴더에 넣고 이름을 적으면 포토카드에 나와요. 예: 'photos/turing.jpg' */
-const PHOTOS={turing:'photos/turing.jpg',fated:'photos/fated.jpg',secret:'photos/secret.jpg'};
-const CARDS=[
-  {id:'turing',name:'앨런 튜링',how:'낱말 퍼즐을 풀면 열려요',icon:'apple',bg:'#f3a79c',open:()=>S.code>0},
-  {id:'fated',name:'페이티드',how:'화살을 10개 막으면 열려요',icon:'helmet',bg:'#a9d3dc',open:()=>S.guard>=pay(10)},
-  {id:'secret',name:'비밀 카드',how:'창고를 다 채우면 열려요',icon:'gold',bg:'#8f2433',open:()=>total()>=100}];
 const EGGS=[
   ['tail','춤추는 다람쥐','다람쥐는 간지럼을 많이 타요. 다섯 번쯤?'],
   ['star','별의 신호','트리 왼쪽 하늘에서 큰 별이 깜빡여요. 세 번 눌러 답해 주세요.'],
@@ -238,19 +256,63 @@ const CROSS=[
 ['리허설',4,4,1,6,'본 공연 전에 실제처럼 맞춰 보는 연습'],
 ['마이크',4,6,1,7,'배우의 노래와 목소리를 크게 들려주는 장비']];
 const TILES='킬오마런설크셀링별아허이튜로스고레앨무리우';
-/* 날짜, 시간, 작품, 함께하는 배우 */
-const PLAYS=[
-['2026-12-26','15:00','페이티드','조은성, 신수빈'],['2026-12-26','19:00','페이티드','김재한, 신수빈'],['2026-12-27','14:00','앨런 튜링','박두호'],['2026-12-30','16:00','페이티드','반정모, 신수빈'],['2026-12-31','20:00','앨런 튜링','곽민수'],
-['2027-01-01','18:00','페이티드','김재한, 신수빈'],['2027-01-02','19:00','앨런 튜링','조훈'],['2027-01-03','14:00','페이티드','조은성, 조민호'],['2027-01-06','20:00','페이티드','김재한, 이동수'],['2027-01-07','20:00','앨런 튜링','조성윤'],['2027-01-08','20:00','페이티드','반정모, 조민호'],['2027-01-09','19:00','페이티드','반정모, 신수빈'],['2027-01-10','18:00','앨런 튜링','곽민수'],['2027-01-12','20:00','페이티드','조은성, 조민호'],['2027-01-15','20:00','앨런 튜링','조성윤'],['2027-01-16','15:00','페이티드','조은성, 이동수'],['2027-01-16','19:00','페이티드','김재한, 이동수'],['2027-01-17','14:00','앨런 튜링','조성윤'],['2027-01-19','20:00','페이티드','김재한, 신수빈'],['2027-01-20','20:00','앨런 튜링','조훈'],['2027-01-22','20:00','페이티드','반정모, 조민호'],['2027-01-23','19:00','페이티드','김재한, 조민호'],['2027-01-24','18:00','앨런 튜링','조성윤']];
-
+/* 방구석 이벤트: [그림, 자리(창밖 out / 방 안 in), 제목, 설명, 선택지들]
+   선택지: [버튼 글자, 잘될 확률, [늘거나 주는 수, 결과], [아닐 때 수, 결과]] */
+const EVENTS=[
+['crow','out','까마귀가 창문을 톡톡','배고픈 눈으로 도토리를 빤히 보고 있어요.',[
+ ['하나 나눠 준다',.75,[6,'까마귀가 고맙다며 도토리를 잔뜩 물어다 줬어요!'],[-2,'친구들까지 데려와서 두 개 더 줬어요.']],
+ ['커튼을 친다',.6,[0,'조용해졌어요. 아무 일도 없었어요.'],[-3,'삐진 까마귀가 창틀의 도토리를 물고 갔어요.']],
+ ['박제인 척한다',.4,[7,'깜짝 놀란 까마귀가 물고 있던 도토리를 떨어뜨렸어요!'],[-4,'하품하다 들켰어요. 도토리를 뺏겼어요.']]]],
+['phone','in','띠링! 티켓 오픈 1분 전','규원 배우님 공연이에요. 심장이 두근두근.',[
+ ['경건하게 새로고침',.65,[8,'성공! 기뻐서 뛰다가 이불 속 비상금 도토리를 찾았어요.'],[-3,'이미 선택된 좌석이래요. 속상해서 세 개 먹었어요.']],
+ ['친구에게 부탁한다',.6,[5,'친구가 해냈어요! 응원 도토리까지 받았어요.'],[-2,'친구도 못 잡아서 같이 도토리를 까먹었어요.']],
+ ['귤 먹고 천천히',.25,[10,'느긋하게 들어갔는데 취소표가! 기적이에요.'],[-5,'들어가 보니 매진. 눈물의 폭식을 했어요.']]]],
+['box','in','딩동, 택배 왔어요','주문한 기억이 없는데요?',[
+ ['일단 열어 본다',.6,[7,'지난달의 내가 시킨 도토리였어요. 고마워, 과거의 나!'],[-4,'착불이었어요. 도토리 네 개를 냈어요.']],
+ ['이름부터 확인한다',.8,[3,'옆집 택배였어요. 가져다주고 사례를 받았어요.'],[-1,'주소를 읽다 졸려서 간식을 하나 먹었어요.']]]],
+['orange','in','귤이 딱 하나 남았다','이불 밖은 너무 추워요.',[
+ ['지금 먹는다',.7,[2,'달콤해요! 기운이 나서 바닥에 구른 도토리를 주웠어요.'],[-2,'너무 셔요. 도토리로 입가심했어요.']],
+ ['도토리와 바꾼다',.55,[6,'옆집 다람쥐가 귤을 정말 좋아하네요. 대박 거래!'],[-3,'귤 시세가 폭락했대요. 손해 봤어요.']]]],
+['ball','out','퍽! 눈덩이가 날아왔다','창밖에서 누가 킥킥 웃고 있어요.',[
+ ['나가서 싸운다',.5,[8,'눈싸움 대승리! 전리품으로 도토리를 받았어요.'],[-5,'머리부터 발끝까지 맞고 도토리를 흘렸어요.']],
+ ['이불 속에 숨는다',.7,[1,'숨은 자리에 도토리가 하나 있었어요.'],[-1,'너무 오래 숨어서 배가 고파졌어요.']],
+ ['핫초코를 들고 나간다',.8,[4,'모두 친구가 됐어요. 도토리를 나눠 받았어요.'],[-2,'한 잔 더 달래요. 재료비가 들었어요.']]]],
+['sq','out','옆집 다람쥐가 놀러 왔다','"도토리 좀 빌려줄래? 내일 갚을게!"',[
+ ['흔쾌히 빌려준다',.65,[6,'바로 이자까지 붙여서 갚았어요. 의리!'],[-5,'내일이 언제인지는 말 안 했대요.']],
+ ['없는 척한다',.35,[2,'속았어요! 불쌍하다며 두 개 주고 갔어요.'],[-3,'볼이 빵빵해서 들켰어요. 미안해서 세 개 줬어요.']],
+ ['같이 놀자고 한다',.75,[3,'보드게임에서 이겨서 도토리를 땄어요.'],[-2,'보드게임에서 졌어요.']]]],
+['spark','out','창밖에서 별이 깜빡깜빡','마치 신호를 보내는 것 같아요.',[
+ ['손전등으로 답한다',.7,[7,'별이 반짝이더니 도토리가 내려왔어요!'],[-2,'건전지를 사느라 도토리를 썼어요.']],
+ ['소원을 빈다',.5,[9,'이루어졌어요! 도토리 비가 내렸어요.'],[0,'조금 기다려 달래요.']],
+ ['눈이 부셔서 잔다',.5,[1,'푹 자고 일어나니 머리맡에 도토리 하나.'],[-3,'자다가 배고파서 세 개 먹었어요.']]]],
+['helmet','in','벽에서 투구가 툭','써 보라는 뜻일까요?',[
+ ['쓰고 영웅 놀이',.6,[6,'위풍당당! 도토리 도둑이 보고 도망가며 다 두고 갔어요.'],[-3,'앞이 안 보여서 도토리 단지를 엎었어요.']],
+ ['그릇으로 쓴다',.55,[4,'도토리가 넉넉히 들어가요. 틈에 숨은 것도 찾았어요.'],[-2,'눈구멍으로 다 새요.']]]],
+['gift','in','문 앞에 선물 상자가','쪽지에는 "열지 마시오"라고 쓰여 있어요.',[
+ ['당장 연다',.5,[10,'도토리가 가득! 쪽지는 장난이었대요.'],[-6,'용수철 인형이 튀어나와 도토리를 쏟았어요.']],
+ ['흔들어 본다',.65,[4,'달그락! 틈으로 도토리가 나왔어요.'],[-1,'깨지는 소리가 났어요. 하나 물어줬어요.']],
+ ['그대로 둔다',.8,[3,'주인이 찾으러 와서 고맙다고 도토리를 줬어요.'],[-1,'궁금해서 잠이 안 와요. 야식을 먹었어요.']]]],
+['apple','in','사과 하나가 데굴데굴','침대 밑에서 굴러 나왔어요.',[
+ ['잼을 만든다',.65,[6,'이웃들이 줄을 섰어요. 도토리 장사 성공!'],[-3,'태웠어요. 냄비값이 나갔어요.']],
+ ['도토리와 저글링',.45,[5,'구경꾼들이 도토리를 던져 줬어요!'],[-4,'창밖으로 네 개가 날아갔어요.']]]],
+['phone','in','단톡방에 불이 났다','오늘 공연 후기가 쏟아지고 있어요.',[
+ ['정주행한다',.7,[4,'행복해서 데굴데굴 구르다 도토리를 찾았어요.'],[-2,'읽느라 도토리 타는 줄도 몰랐어요.']],
+ ['나도 보러 간다',.5,[7,'최고의 하루! 돌아오는 길에 도토리도 주웠어요.'],[-4,'회전문을 돌았어요. 도토리는 줄고 마음은 부자.']],
+ ['스포니까 덮는다',.7,[2,'참을성 상으로 스스로에게 도토리를 줬어요.'],[-2,'궁금해서 손톱 대신 도토리를 씹었어요.']]]],
+['santaRide','out','앗, 산타 썰매다!','창밖으로 빨간 모자가 지나가요.',[
+ ['손을 흔든다',.85,[9,'산타가 선물을 던져 줬어요! 메리 크리스마스!'],[2,'바빠 보였지만 도토리 두 개를 흘리고 갔어요.']],
+ ['간식을 건넨다',.7,[12,'감동한 산타의 특별 선물! 도토리가 와르르.'],[-2,'다람쥐들이 간식만 먹고 떠났어요.']]]]];
+const IDLE=['이불 속에서 뒹굴뒹굴…','귤을 까먹는 중…','천장 무늬를 세는 중…','꼬리털을 고르는 중…','창밖 눈송이를 구경하는 중…','넘버를 흥얼흥얼…','아무것도 안 하는 중…'];
+/* 하루의 흐름: [때, 하늘색, 해나 달 색] */
+const HOURS=[['아침','#f9cda0','#ffe9a8'],['오전','#a9d3dc','#fff3cf'],['점심','#8cc6dc','#fff3cf'],['오후','#b5d3d2','#ffe9a8'],['해 질 녘','#e8836b','#ffd36b'],['저녁','#7d4460','#fff3dc'],['한밤중','#40304f','#fff3dc']];
 const $=i=>document.getElementById(i),KEY='winter-acorns';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const blank=()=>({catch:0,code:0,guard:0,eggs:[],done:false,cw:{},hint:3,best:0,santa:false});
+const blank=()=>({catch:0,code:0,guard:0,eggs:[],done:false,cw:{},hint:3,best:0,santa:false,room:0});
 let S=blank();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const total=()=>S.catch+S.code+S.guard+S.eggs.length*4;
-/* 창고는 100개까지, 도토리 받기에서 30개를 넘긴 만큼과 산타 선물은 넘친 도토리로 더해요 */
-const extra=()=>Math.max(0,S.best-30)+(S.santa?5:0),score=()=>total()+extra();
+/* 창고는 100개까지, 도토리 받기에서 30개를 넘긴 만큼, 산타 선물, 방구석에서 지켜낸 도토리는 넘친 도토리로 더해요 */
+const extra=()=>Math.max(0,S.best-30)+(S.santa?5:0)+S.room,score=()=>total()+extra();
 const RANKS=[[0,'아기 다람쥐'],[100,'전설의 다람쥐'],[180,'폭풍 다람쥐'],[260,'신화의 다람쥐'],[360,'우주 최강 다람쥐']];
 const rank=n=>RANKS.filter(x=>n>=x[0]).pop();
 const pay=n=>Math.round(n/14*25);
@@ -261,7 +323,6 @@ function sprite(id,w,h){const s=document.createElementNS(ns,'svg');s.setAttribut
 const SPOTS=[];
 for(let r=0;r<6;r++){const y=532-r*24,half=168*Math.sqrt(1-((y-400)/148)**2)-14,n=Math.floor(2*half/27);
   for(let i=0;i<n;i++)SPOTS.push([360+(i-(n-1)/2)*27,y])}
-const face=c=>PHOTOS[c.id]&&c.open()?`<img src="${PHOTOS[c.id]}" alt="${c.name} 규원 배우님 사진">`:`<svg aria-hidden="true"><use href="#${c.icon}"/></svg>`;
 function rankSay(){const n=score(),up=RANKS.find(x=>x[0]>n);return `${rank(n)[1]}! ${up?`${up[0]-n}개 더 모으면 ${up[1]}가 돼요.`:'더 오를 곳이 없어요!'}`}
 function draw(){
   const t=total();
@@ -270,9 +331,8 @@ function draw(){
   if(t<100&&extra())$('say').textContent+=` 넘친 도토리 ${extra()}개는 창고를 다 채우면 더해져요.`;
   $('pile').innerHTML=SPOTS.slice(0,Math.ceil(t/2)).map(([x,y])=>use('acorn',x-15,y-20,30,33)).join('');
   $('shelf').innerHTML=(S.code?use('apple',262,318,48,48):'')+(S.guard>=pay(10)?use('helmet',404,312,56,56):'')+(t>=100?use('gold',336,316,48,52):'');
-  $('topstar').setAttribute('fill',t>=100?'#ffd23f':'#fff3dc');$('after').hidden=t<100;
-  $('r-catch').textContent=S.catch?`최고 기록 ${Math.max(S.best,S.catch)}개`:'';$('r-code').textContent=S.code?'퍼즐 완성':'';$('r-guard').textContent=S.guard?`내 기록 ${S.guard}개`:'';
-  $('cards').innerHTML=CARDS.map((c,i)=>{const o=c.open();return `<figure class="${o?'':'lock'}"><div class="pic" ${o?`role="button" tabindex="0" data-card="${i}" aria-label="${c.name} 크게 보기" style="background:${c.bg};cursor:pointer"`:''}>${face(c)}</div><b>${c.name}</b>${o?'획득!':c.how}</figure>`}).join('');
+  decorate(t>=100?score():t);$('after').hidden=t<100;
+  $('r-catch').textContent=S.catch?`최고 기록 ${Math.max(S.best,S.catch)}개`:'';$('r-code').textContent=S.code?'퍼즐 완성':'';$('r-guard').textContent=S.guard?`내 기록 ${S.guard}개`:'';$('r-room').textContent=S.room?`최고 ${S.room}개 지킴`:'';
   $('eggN').textContent=`${S.eggs.length} / 5`;
   $('eggs').innerHTML=EGGS.map(([id,n,h])=>{const g=S.eggs.includes(id);return `<li class="${g?'got':''}"><svg aria-hidden="true"><use href="#gold"/></svg><span>${g?n+' 발견!':h}</span></li>`}).join('');
   if(S.eggs.includes('snow'))$('hat').innerHTML=use('worn',538,432,138,138);
@@ -280,17 +340,40 @@ function draw(){
 let tt=0;
 function toast(m){const n=$('toast');try{n.hidePopover()}catch(e){}n.textContent=m;try{n.showPopover()}catch(e){}clearTimeout(tt);tt=setTimeout(()=>{try{n.hidePopover()}catch(e){}},2800)}
 function gain(k,n){const up=n>S[k];if(up){S[k]=n;save();draw()}return up}
-function act(n){const p=score();$('rankT').textContent=rank(p)[1];$('rankN').textContent=p;document.querySelectorAll('#d-end .act').forEach((a,i)=>a.hidden=i!==n);$('d-end').scrollTop=0;if(n===2)$('prize').innerHTML=`<div class="pic" style="background:${CARDS[2].bg}">${face(CARDS[2])}</div>`}
+function act(n){const p=score();$('rankT').textContent=rank(p)[1];$('rankN').textContent=p;document.querySelectorAll('#d-end .act').forEach((a,i)=>a.hidden=i!==n);$('d-end').scrollTop=0;}
 function ending(n=0){act(n);$('nick').value=S.name||'';const d=new Date();$('endInfo').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
   $('rain').innerHTML=Array.from({length:18},(_,i)=>`<svg width="${22+i%3*8}" height="${26+i%3*8}" style="left:${(i*37+4)%96}%;animation-duration:${5+i%5}s;animation-delay:-${i*.9}s"><use href="#${i%4?'acorn':'gold'}"/></svg>`).join('');$('d-end').showModal()}
 function finish(){if(total()>=100&&!S.done){S.done=true;save();ending()}}
 for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>act(+b.dataset.act);
-$('replay').onclick=()=>ending();$('paper').onclick=()=>ending(3);$('more').onclick=()=>{$('d-end').close();$('d-catch').showModal();catchHome()};$('nick').oninput=()=>{S.name=$('nick').value;save()};
+$('replay').onclick=()=>ending();$('paper').onclick=()=>ending(2);$('more').onclick=()=>{$('d-end').close();$('d-catch').showModal();catchHome()};$('nick').oninput=()=>{S.name=$('nick').value;save()};
 $('spill').innerHTML=Array.from({length:14},(_,i)=>use('acorn',10+i*36,284+i%3*7,28,31)).join('');
 /* 트리 전구와 장식 */
 const LAMP=['#ffe08a','#ff8d74','#fff3dc','#8fd0c0'];
-$('lights').innerHTML=[[312,66,360,96,408,64,5],[262,146,290,172,318,176,3],[402,176,430,172,458,146,3],[206,206,360,262,514,206,9],[118,364,150,330,196,316,4],[602,364,570,330,524,316,4],[56,520,110,500,166,470,4],[664,520,610,500,554,470,4]].map(([a,b,c,d,e,f,n],k)=>`<path d="M${a} ${b}Q${c} ${d} ${e} ${f}" stroke="#153f2c" stroke-width="3" fill="none"/>`+Array.from({length:n},(_,i)=>{const t=(i+.5)/n,x=(1-t)**2*a+2*t*(1-t)*c+t*t*e,y=(1-t)**2*b+2*t*(1-t)*d+t*t*f;return `<circle cx="${x}" cy="${y+5}" r="13" fill="${LAMP[(i+k)%4]}" opacity=".28"/><circle ${i%3?'':'class="twinkle"'} cx="${x}" cy="${y+5}" r="7" fill="${LAMP[(i+k)%4]}"/>`}).join('')).join('')
- +[[340,36,9],[300,122,12],[424,118,12],[244,280,14],[478,280,14],[170,430,15],[552,430,15]].map(([x,y,q],i)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${i%2?'#f3bd4d':'#d23b3f'}"/><circle cx="${x-q*.35}" cy="${y-q*.35}" r="${q*.25}" fill="#fff"/>`).join('');
+const strand=([a,b,c,d,e,f,n],k)=>`<path d="M${a} ${b}Q${c} ${d} ${e} ${f}" stroke="#153f2c" stroke-width="3" fill="none"/>`+Array.from({length:n},(_,i)=>{const t=(i+.5)/n,x=(1-t)**2*a+2*t*(1-t)*c+t*t*e,y=(1-t)**2*b+2*t*(1-t)*d+t*t*f+5;return `<circle cx="${x}" cy="${y}" r="13" fill="${LAMP[(i+k)%4]}" opacity=".28"/><circle ${i%3?'':'class="twinkle"'} cx="${x}" cy="${y}" r="7" fill="${LAMP[(i+k)%4]}"/>`}).join('');
+const beads=d=>`<path d="${d}" stroke="#ffd96b" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 14" fill="none"/><path d="${d}" stroke="#fff6d2" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 14" fill="none" transform="translate(-2 -2)"/>`;
+const hang=(id,w,list)=>list.map(([x,y])=>use(id,x-w/2,y-w/2,w,w)).join('');
+/* [필요한 도토리, 이름, 그림, 트리 앞 장식, 트리 뒤 장식] */
+const DECO=[
+[0,'첫 전구','bulbs',()=>[[312,66,360,96,408,64,5],[262,146,290,172,318,176,3],[402,176,430,172,458,146,3]].map(strand).join('')],
+[10,'빨간 방울','bauble',()=>[[340,36,9],[300,122,12],[424,118,12],[244,280,14],[478,280,14],[170,430,15],[552,430,15]].map(([x,y,q],i)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${i%2?'#f3bd4d':'#d23b3f'}"/><circle cx="${x-q*.35}" cy="${y-q*.35}" r="${q*.25}" fill="#fff"/>`).join('')],
+[25,'반짝 전구 줄','bulbs',()=>[[206,206,360,262,514,206,9],[118,364,150,330,196,316,4],[602,364,570,330,524,316,4],[56,520,110,500,166,470,4],[664,520,610,500,554,470,4]].map(strand).join('')],
+[45,'사탕 지팡이','cane',()=>hang('cane',38,[[392,84],[268,196],[458,196],[208,318],[514,318],[208,526],[514,520]])],
+[70,'황금 리본','bow',()=>hang('bow',40,[[322,92],[310,206],[410,206],[158,362],[562,362]])],
+[100,'꼭대기 별','spark',()=>''],
+[180,'황금 구슬 줄','beads',()=>['M326 44Q360 72 394 44','M272 150Q360 262 448 150','M70 528Q150 590 236 548','M650 528Q570 590 484 548','M136 350Q160 392 186 350','M584 350Q560 392 534 350'].map(beads).join('')],
+[260,'오로라와 황금 도토리','aurora',()=>hang('gold',42,[[360,84],[236,240],[484,240],[150,410],[570,410],[230,560],[490,560]]),()=>'<path d="M-900 160C-500-60-200 200 100 40S500 170 800 10 1300 150 1700-20V110C1300 270 1050 90 800 130S420 290 100 160-500 60-900 280z" fill="#7fe0c0" opacity=".5"/><path d="M-900 60C-400-120-150 110 120-20S560 90 820-60 1350 60 1700-90V0C1300 150 1050 0 820 40S420 180 120 70-500-20-900 170z" fill="#f0a6d8" opacity=".5"/>'],
+[360,'별빛 대폭발','spark',()=>[[360,130],[290,60],[430,60],[210,170],[510,170],[120,300],[600,300],[70,450],[650,450],[300,236],[420,236],[190,480],[530,480]].map(([x,y],i)=>`<g class="twinkle" style="animation-delay:-${i*.3}s">${use('spark',x-20,y-20,40,40)}</g>`).join(''),()=>Array.from({length:16},(_,i)=>{const a=i/16*6.283,b=a+.16;return `<path d="M360-30L${360+Math.cos(a)*1500} ${-30+Math.sin(a)*1500}L${360+Math.cos(b)*1500} ${-30+Math.sin(b)*1500}z" fill="#ffe680" opacity=".28"/>`}).join('')]];
+let level=-1;
+function decorate(n){
+  const now=DECO.filter(d=>n>=d[0]).length-1,next=DECO[now+1];
+  $('decoSay').textContent=next?`도토리가 늘수록 트리가 화려해져요. ${next[0]-n}개 더 모으면 ${next[1]}!`:'모든 장식을 다 달았어요. 세상에서 제일 화려한 트리예요!';
+  if(now===level)return;
+  if(level>=0&&now>level&&DECO[now][0]!==100){const name=DECO[now][1];setTimeout(()=>toast(`트리에 새 장식! ${name}`),1500)}
+  level=now;const on=DECO.slice(0,now+1);
+  $('lights').innerHTML=on.map(d=>d[3]()).join('');$('behind').innerHTML=on.map(d=>d[4]?d[4]():'').join('');
+  const lit=now>=5;$('topstar').setAttribute('fill',lit?'#ffd23f':'#d9b9a8');$('topstar').setAttribute('transform',lit?'translate(360 -30) scale(1.35) translate(-360 30)':'');
+  $('deco').innerHTML=DECO.map((d,i)=>`<li class="${i<=now?'got':''}"><i><svg aria-hidden="true"><use href="#${d[2]}"/></svg></i><b>${d[1]}</b>${i<=now?'달았어요':d[0]+'개'}</li>`).join('');
+}
 if(!calm)$('snowfall').innerHTML=Array.from({length:20},(_,i)=>`<circle class="fall" cx="${(i*97+30)%720}" cy="-20" r="${2.5+i%3}" style="animation-delay:-${i*1.37%9}s;animation-duration:${8+i%4*2}s"/>`).join('');
 function egg(id){if(S.eggs.includes(id))return;S.eggs.push(id);save();draw();toast(`숨은 도토리 발견! ${EGGS.find(e=>e[0]===id)[1]} +4`);if(!document.querySelector('dialog[open]'))setTimeout(finish,1200)}
 
@@ -309,12 +392,12 @@ const asButton=(root,sel,fn)=>{
   root.addEventListener('keydown',e=>{const b=e.target.closest(sel);if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fn(b)}});
 };
 asButton($('scene'),'[data-egg]',b=>press(b.dataset.egg));
-asButton($('cards'),'[data-card]',b=>{const c=CARDS[b.dataset.card];$('cardT').textContent=c.name;$('cardBig').innerHTML=`<div class="pic" style="background:${c.bg}">${face(c)}</div>`;$('d-card').showModal()});
+
 
 /* 공통: 게임 창 */
-let raf=0,running=null;
-const stop=()=>{cancelAnimationFrame(raf);running=null};
-for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()=>{stop();if(d.id!=='d-end'&&d.id!=='d-card')finish()});
+let raf=0,running=null,roomRun=0;
+const stop=()=>{cancelAnimationFrame(raf);running=null;roomRun++};
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()=>{stop();if(d.id!=='d-end')finish()});
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 function cover(box,title,text,label,go){const c=document.createElement('div');c.className='cover';c.innerHTML=`<b>${title}</b><p>${text}</p><button type="button">${label}</button>`;c.querySelector('button').onclick=()=>{c.remove();go()};box.append(c)}
 
@@ -377,7 +460,7 @@ function crossDraw(){
     b.setAttribute('aria-label',`${Math.floor(k/9)+1}줄 ${k%9+1}칸 ${S.cw[k]||'빈칸'}`);
   }
   const full=line.every(k=>S.cw[k]);
-  $('clue').innerHTML=done?'<b>모두 맞혔어요!</b>앨런 튜링 카드가 열렸어요.':`<b>${w[3]?'세로':'가로'} ${w[4]}번, ${w[0].length}글자${right(w)?' 정답!':full?' 앗, 다시 볼까요?':''}</b>${w[5]}`;
+  $('clue').innerHTML=done?'<b>모두 맞혔어요!</b>창고 선반에 사과를 올려뒀어요.':`<b>${w[3]?'세로':'가로'} ${w[4]}번, ${w[0].length}글자${right(w)?' 정답!':full?' 앗, 다시 볼까요?':''}</b>${w[5]}`;
   $('tray').hidden=$('erase').hidden=$('hint').hidden=done;$('again').hidden=!done;
   $('hint').textContent=`한 글자 힌트 (${S.hint}번)`;$('hint').disabled=!S.hint;$('hint').style.opacity=S.hint?1:.5;
 }
@@ -414,18 +497,49 @@ function guardRun(){
       a.el.style.transform=`translate(${from[0]+(to[0]-from[0])*p-30}px,${from[1]+(to[1]-from[1])*p-10}px) rotate(${[0,90,180][a.d]}deg)`;
       if(p>=1){const good=dir===a.d;if(good)ok++;a.el.remove();fly.splice(i,1);ended++;$('gScore').textContent=`막은 화살 ${ok}`;
         if(!calm)(good?shield:me).firstChild.animate(good?[{opacity:.2},{opacity:1}]:[{translate:'-6px'},{translate:'6px'},{translate:'0'}],180)}}
-    if(ended>=14){stop();const n=pay(ok),up=gain('guard',n);cover(gA,ok===14?'완벽한 방어!':`14개 중 ${ok}개 막았어요`,(up?`창고에 도토리 ${n}개를 넣었어요.`:`지금까지 최고 기록은 도토리 ${S.guard}개예요.`)+(ok>=10?' 페이티드 카드도 열렸어요.':' 10개를 막으면 카드가 열려요.'),'한 번 더',guardRun);return}
+    if(ended>=14){stop();const n=pay(ok),up=gain('guard',n);cover(gA,ok===14?'완벽한 방어!':`14개 중 ${ok}개 막았어요`,(up?`창고에 도토리 ${n}개를 넣었어요.`:`지금까지 최고 기록은 도토리 ${S.guard}개예요.`)+(ok>=10?' 선반에 투구도 놓였어요.':' 10개를 막으면 선반에 투구가 놓여요.'),'한 번 더',guardRun);return}
     raf=requestAnimationFrame(step)};
   raf=requestAnimationFrame(step);
 }
-const HOME={catch:catchHome,code:()=>pick(Math.max(0,CROSS.findIndex(w=>!right(w)))),guard:guardHome};
+/* 4. 방구석 하루: 도토리 20개로 시작해 일곱 가지 일을 겪어요 */
+let stash=20,deck=[],hour=0;
+const button=(t,fn,quiet)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(quiet)b.className='quiet';b.onclick=fn;$('roomC').append(b)};
+function tell(title,text,delta){$('roomT').innerHTML='<b></b><p></p>';$('roomT').firstChild.textContent=title;$('roomT').lastChild.textContent=text;
+  if(delta!=null){const e=document.createElement('b');e.className=delta<0?'minus':'plus';e.textContent=delta?`도토리 ${delta>0?'+':'−'}${Math.abs(delta)}`:'도토리 그대로';$('roomT').append(e)}}
+function roomDraw(){
+  const [name,sky,orb]=HOURS[Math.min(hour,6)];$('roomN').textContent=`${name} (${Math.min(hour+1,7)}/7)`;$('roomW').textContent=`도토리 ${stash}개`;
+  $('sky').setAttribute('fill',sky);$('orb').innerHTML=`<circle cx="${46+hour*18}" cy="${62-Math.sin((hour+.5)/7*Math.PI)*20}" r="12" fill="${orb}"/>`;
+  $('jar').innerHTML=Array.from({length:Math.min(30,Math.ceil(stash/2))},(_,i)=>use('acorn',310+i%5*13,206-Math.floor(i/5)*13,16,18)).join('');
+}
+function guest(ev){$('guest').innerHTML=ev&&ev[1]==='out'?(ev[0]==='santaRide'?use(ev[0],38,40,134,72):use(ev[0],76,64,62,62)):'';$('inside').innerHTML=ev&&ev[1]==='in'?use(ev[0],258,170,52,52):''}
+function lazy(frames,ms){if(!calm)$('lazy').animate(frames,ms)}
+function roomHome(){stop();stash=20;hour=0;guest();roomDraw();$('roomC').replaceChildren();
+  tell('오늘은 아무 데도 안 나갈 거야','도토리 20개로 하루를 보내요. 일곱 번의 선택으로 도토리를 지켜 주세요!');
+  button('빈둥거리기 시작',()=>{deck=[...EVENTS].sort(()=>Math.random()-.5).slice(0,7);idle()})}
+function idle(){
+  guest();roomDraw();$('roomC').replaceChildren();tell(IDLE[Math.floor(Math.random()*IDLE.length)],'');
+  lazy([{transform:'none'},{transform:'translateY(5px)'},{transform:'none'}],1100);const run=roomRun;setTimeout(()=>{if(run===roomRun)happen()},1300);
+}
+function happen(){
+  const ev=deck[hour];guest(ev);tell(ev[2],ev[3]);lazy([{transform:'none'},{transform:'translateY(-14px)'},{transform:'none'}],300);
+  $('roomC').replaceChildren();for(const [label,p,good,bad] of ev[4])button(label,()=>settle(Math.random()<p?good:bad));
+}
+function settle([d,text]){
+  const real=Math.max(-stash,d);stash+=real;roomDraw();tell(deck[hour][2],text,real);
+  lazy(d<0?[{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'none'}]:[{transform:'none'},{transform:'translateY(-22px)'},{transform:'none'}],350);
+  $('roomC').replaceChildren();const last=hour===6||!stash;button(last?'하루 마무리하기':'다시 빈둥거리기',()=>{if(last)night();else{hour++;idle()}});
+}
+function night(){
+  const old=S.room,up=stash>old;if(up){S.room=stash;save();draw()}guest();$('roomC').replaceChildren();
+  const [t,x]=!stash?['텅 빈 도토리 단지','그래도 귤껍질은 남았어요. 내일은 더 잘할 수 있어요!']:stash<15?['배부른 다람쥐','도토리는 줄었지만 배는 든든해요.']:stash<30?['성실한 집콕 다람쥐','하루를 무사히 지켜냈어요.']:stash<45?['방구석 부자','가만히 있었는데 도토리가 불어났어요!']:['방구석 재벌','이불 밖은 필요 없어요. 여기가 천국!'];
+  tell(`${t}, 도토리 ${stash}개`,x+(up?` 최고 기록이라 보너스가 ${stash}개가 됐어요.`:` 최고 기록은 ${old}개예요.`));button('하루 더 빈둥거리기',roomHome);button('나가기',()=>$('d-room').close(),true);
+}
+const HOME={room:roomHome,catch:catchHome,code:()=>pick(Math.max(0,CROSS.findIndex(w=>!right(w)))),guard:guardHome};
 for(const b of document.querySelectorAll('[data-game]'))b.onclick=()=>{$('d-'+b.dataset.game).showModal();HOME[b.dataset.game]()};
 
 let sure=0;$('reset').onclick=()=>{const b=$('reset');if(!sure){b.textContent='정말 비울까요? 한 번 더 누르면 비워져요';sure=setTimeout(()=>{sure=0;b.textContent='창고 비우고 다시 하기'},4000);return}
   clearTimeout(sure);sure=0;S=blank();save();location.reload()};
 
-const nx=PLAYS.find(p=>new Date(`${p[0]}T${p[1]}:00+09:00`)>new Date());
-if(nx){const [y,m,d]=nx[0].split('-').map(Number);$('nextT').textContent=`${m}월 ${d}일 (${'일월화수목금토'[new Date(y,m-1,d).getDay()]}) ${nx[1]} ${nx[2]}, ${nx[3]} 배우님과 함께`;$('next').hidden=false}
 draw();
 }
 </script>
