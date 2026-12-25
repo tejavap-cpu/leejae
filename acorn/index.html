@@ -37,7 +37,7 @@ h2{font-size:28px;line-height:1.2;margin:44px 0 14px}
 .g1{background:#f6c86c}.g2{background:#f3a79c}.g3{background:#a9d3dc}
 .cards{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
 .cards figure{margin:0;text-align:center;font-size:14px;line-height:1.4}
-.pic{aspect-ratio:55/85;border-radius:16px;display:grid;place-items:center;overflow:hidden;margin-bottom:8px;border:5px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.pic{aspect-ratio:55/85;border-radius:12px;display:grid;place-items:center;overflow:hidden;margin-bottom:8px;border:5px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
 .pic img{width:100%;height:100%;object-fit:cover}
 .pic svg{width:62%;height:auto;aspect-ratio:1}
 .lock .pic{background:#e9d6cb!important}
@@ -201,7 +201,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold)}
 <script>
 {
 /* 배우님 사진: 파일을 photos/ 폴더에 넣고 이름을 적으면 포토카드에 나와요. 예: 'photos/turing.jpg' */
-const PHOTOS={turing:'',fated:'',secret:''};
+const PHOTOS={turing:'photos/turing.jpg',fated:'photos/fated.jpg',secret:'photos/secret.jpg'};
 const CARDS=[
   {id:'turing',name:'앨런 튜링',how:'암호를 풀면 열려요',icon:'apple',bg:'#f3a79c',open:()=>S.code>0},
   {id:'fated',name:'페이티드',how:'화살을 10개 막으면 열려요',icon:'helmet',bg:'#a9d3dc',open:()=>S.guard>=pay(10)},
