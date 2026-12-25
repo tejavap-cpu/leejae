@@ -70,7 +70,7 @@ dialog::backdrop{background:#40201acc}
 .cross .ok{background:#bfe0c4}
 .cross .ok.in{background:#a4d0ab}
 .cross .no{background:#f3a79c}
-.cross{position:relative}.cross svg{position:absolute;left:7%;top:7%;width:22%;height:auto;aspect-ratio:1}
+.cross{position:relative}.cross svg{position:absolute;left:12%;bottom:4%;width:17%;height:auto;aspect-ratio:1}
 .clue{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;min-height:78px;margin:8px 0;line-height:1.4}
 .clue button{padding:0;font-size:24px}
 .clue b{display:block;font:17px/1.3 "Jua",sans-serif;color:var(--wine)}
@@ -147,6 +147,11 @@ dialog::backdrop{background:#40201acc}
 <symbol id="bulbs" viewBox="0 0 48 48"><path d="M2 12q22 22 44 0" stroke="#8d5139" stroke-width="3" fill="none"/><circle cx="9" cy="22" r="6" fill="#ffe08a"/><circle cx="24" cy="29" r="6" fill="#ff8d74"/><circle cx="39" cy="22" r="6" fill="#8fd0c0"/></symbol>
 <symbol id="beads" viewBox="0 0 48 48"><g fill="#ffd96b"><circle cx="5" cy="14" r="5"/><circle cx="13" cy="24" r="5"/><circle cx="24" cy="29" r="5"/><circle cx="35" cy="24" r="5"/><circle cx="43" cy="14" r="5"/></g></symbol>
 <symbol id="aurora" viewBox="0 0 48 48"><path d="M2 34C12 6 22 40 46 8v14C26 46 14 20 2 46z" fill="#7fe0c0"/><path d="M2 22C14-2 24 28 46 0v8C24 38 14 8 2 32z" fill="#f0a6d8"/></symbol>
+<symbol id="ticket" viewBox="0 0 60 60"><path d="M4 16h52v9a6 6 0 0 0 0 12v9H4v-9a6 6 0 0 0 0-12z" fill="#d23b3f"/><path d="M40 16h16v9a6 6 0 0 0 0 12v9H40z" fill="#a52432"/><path d="M40 18v26" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M22 22l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z" fill="#ffd96b"/></symbol>
+<symbol id="opera" viewBox="0 0 60 60"><path d="M10 14h14l4 26H4zM36 14h14l6 26H32z" fill="#40201a"/><path d="M24 20h12v10H24z" fill="#c98a1f"/><path d="M8 8h16v8H8zM36 8h16v8H36z" fill="#f3bd4d"/><ellipse cx="16" cy="42" rx="13" ry="9" fill="#f3bd4d"/><ellipse cx="44" cy="42" rx="13" ry="9" fill="#f3bd4d"/><ellipse cx="16" cy="42" rx="9" ry="6" fill="#a9d3dc"/><ellipse cx="44" cy="42" rx="9" ry="6" fill="#a9d3dc"/></symbol>
+<symbol id="camera" viewBox="0 0 60 60"><path d="M18 14l4-7h16l4 7h14v36H4V14z" fill="#40201a"/><path d="M4 22h52v7H4z" fill="#8f2433"/><circle cx="30" cy="33" r="14" fill="#fff"/><circle cx="30" cy="33" r="11" fill="#40201a"/><circle cx="30" cy="33" r="7" fill="#8cc6dc"/><circle cx="27" cy="30" r="2" fill="#fff"/></symbol>
+<symbol id="letter" viewBox="0 0 60 60"><path d="M4 14h52v34H4z" fill="#fffaf6"/><path d="M4 48l20-18h12l20 18z" fill="#f3dcd2"/><path d="M4 14l26 22 26-22" stroke="#c9706a" stroke-width="3" fill="none"/><path d="M30 40c-14-9-6-17 0-10 6-7 14 1 0 10z" fill="#d23b3f"/></symbol>
+<symbol id="note" viewBox="0 0 60 60"><path d="M20 44V12l30-7v32" stroke="#8f2433" stroke-width="5" fill="none"/><path d="M20 20l30-7" stroke="#8f2433" stroke-width="5"/><ellipse cx="13" cy="45" rx="9" ry="7" fill="#d23b3f"/><ellipse cx="43" cy="38" rx="9" ry="7" fill="#d23b3f"/></symbol>
 <symbol id="spark" viewBox="0 0 60 60"><path d="M30 2l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="#ffe680"/></symbol>
 <radialGradient id="warm" cy=".45"><stop stop-color="#e89a4e"/><stop offset=".55" stop-color="#a9552c"/><stop offset="1" stop-color="#5a2718"/></radialGradient>
 <radialGradient id="glow"><stop stop-color="#ffe2a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffc77d" stop-opacity="0"/></radialGradient>
@@ -190,7 +195,7 @@ dialog::backdrop{background:#40201acc}
 <h2>도토리 구하러 가기</h2>
 <div class="games">
 <button type="button" class="g1" data-game="catch"><svg aria-hidden="true"><use href="#acorn"/></svg><span><b>도토리 받기</b><span>30초 동안 쏟아지는 도토리를 받아요. 창고가 넘쳐도 계속 쌓여요!</span><span id="r-catch"></span></span></button>
-<button type="button" class="g2" data-game="code"><svg aria-hidden="true"><use href="#puzzle"/></svg><span><b>튜링의 낱말 퍼즐</b><span>힌트를 읽고 가로세로 낱말 7개를 맞혀요. 다 풀면 25개</span><span id="r-code"></span></span></button>
+<button type="button" class="g2" data-game="code"><svg aria-hidden="true"><use href="#puzzle"/></svg><span><b>튜링의 낱말 퍼즐</b><span>연뮤덕이라면 풀 수 있는 가로세로 낱말 8개! 다 풀면 25개</span><span id="r-code"></span></span></button>
 <button type="button" class="g3" data-game="guard"><svg aria-hidden="true"><use href="#helmet"/></svg><span><b>아킬레우스의 방패</b><span>페이티드 투구를 쓰고 화살을 막아요. 최대 25개</span><span id="r-guard"></span></span></button>
 <button type="button" class="g4" data-game="room"><svg aria-hidden="true"><use href="#xsq"/></svg><span><b>다람쥐의 방구석 하루</b><span>빈둥거리다 생기는 일마다 선택해요. 지켜낸 도토리는 기록에 보너스!</span><span id="r-room"></span></span></button>
 </div>
@@ -248,16 +253,76 @@ const EGGS=[
 const NEED={tail:5,star:3,snow:1,hole:2,bday:11};
 /* 낱말 퍼즐: [낱말, 줄, 칸, 세로인지, 번호, 힌트] */
 const CROSS=[
-['이아고',0,6,0,1,'‘오셀로와 ○○○’, 오셀로의 상대 역'],
-['아킬레우스',0,7,1,2,'페이티드에서 규원 배우님이 맡은 그리스의 영웅'],
-['앨런튜링',3,0,0,3,'규원 배우님이 예스24아트원에서 연기하는 천재 수학자'],
-['링크',3,3,1,4,'페이티드를 만나는 곳, ○○아트센터드림'],
-['크리스마스',4,3,0,5,'산타가 선물을 들고 찾아오는 날'],
-['리허설',4,4,1,6,'본 공연 전에 실제처럼 맞춰 보는 연습'],
-['마이크',4,6,1,7,'배우의 노래와 목소리를 크게 들려주는 장비']];
-const TILES='킬오마런설크셀링별아허이튜로스고레앨무리우';
+['파트로클로스',0,2,1,1,'일리아스에서 아킬레우스가 가장 아낀 벗'],
+['웨스턴스토리',0,5,1,2,'다이아몬드 살롱에서 결투가 벌어지는 코믹 서부극'],
+['트레이스유',1,2,0,3,'구본하로 보낸 지난겨울, 그 작품'],
+['오셀로',2,0,0,4,'손수건 한 장에 무너진 베니스의 장군'],
+['캐스팅보드',3,4,0,5,'공연장에 도착하면 일단 줄 서서 찍고 보는 것'],
+['대학로',4,0,0,6,'혜화역에 내리면 심장이 먼저 뛰는 동네'],
+['빌리후커',5,4,0,7,'아버지의 복수를 품고 온 총잡이, 규원 배우님의 여름 배역'],
+['커튼콜',5,7,1,8,'끝났는데 안 끝났으면 하는 시간']];
 /* 방구석 이벤트: [그림, 자리(창밖 out / 방 안 in), 제목, 설명, 선택지들]
    선택지: [버튼 글자, 잘될 확률, [늘거나 주는 수, 결과], [아닐 때 수, 결과]] */
+const FANS=[
+['phone','in','새벽 2시, 취소표의 시간','눈은 감기는데 손가락은 깨어 있어요.',[
+ ['눈 부릅뜨고 새로고침',.5,[9,'1열 중앙이 떴어요! 소리 없이 비명을 질렀어요.'],[-4,'포도알이 눈앞에서 사라졌어요. 분노의 야식을 먹었어요.']],
+ ['알림 켜고 잔다',.4,[7,'알림에 벌떡! 반쯤 자면서 잡았어요.'],[-2,'알림이 울렸는데 꿈인 줄 알았어요.']],
+ ['미련 없이 보내 준다',.75,[2,'꿀잠 잤어요. 피부도 도토리도 좋아졌어요.'],[-2,'누웠는데 잠이 안 와서 도토리만 까먹었어요.']]]],
+['ticket','in','다음 달 캐스팅 스케줄이 떴다','달력과 형광펜을 꺼냈어요.',[
+ ['전 회차에 동그라미',.4,[8,'기적처럼 다 갈 수 있는 날이에요!'],[-6,'달력은 꽉 차고 도토리 단지는 비었어요.']],
+ ['페어별로 한 번씩만',.65,[5,'완벽한 동선! 스스로가 대견해요.'],[-3,'"한 번씩만"이 세 번씩이 됐어요.']],
+ ['통장부터 본다',.7,[3,'현실적인 다람쥐. 잊고 있던 적금을 찾았어요.'],[-1,'보자마자 덮었어요. 마음의 상처 도토리 하나.']]]],
+['ticket','in','오늘은 대망의 자첫','시놉시스를 미리 읽을까 말까?',[
+ ['아무것도 모르고 간다',.6,[7,'충격과 감동! 자둘까지 예매하고 사은품 도토리를 받았어요.'],[-3,'인터미션 내내 검색하느라 간식을 다 먹었어요.']],
+ ['넘버까지 예습한다',.65,[5,'첫 소절부터 눈물 줄줄. 예습한 보람이 있어요.'],[-2,'예습하다 스포를 밟았어요.']],
+ ['덕친에게 물어본다',.6,[4,'"일단 봐." 믿고 봤더니 최고였어요.'],[-2,'"일단 봐"를 세 시간 동안 들었어요.']]]],
+['letter','in','총막공 전날 밤','벌써 코끝이 찡해요.',[
+ ['손수건을 챙긴다',.7,[5,'옆자리 다람쥐와 나눠 쓰고 덕친이 됐어요!'],[-2,'손수건 한 장으로는 어림도 없었어요.']],
+ ['미리 울어 둔다',.45,[7,'눈물이 말라서 무대를 또렷하게 다 봤어요!'],[-4,'내일 울 것까지 오늘 다 울고 허기가 졌어요.']],
+ ['연장 공연을 빈다',.3,[10,'소원이 이루어졌어요! 도토리로 잔치를 열었어요.'],[-3,'재연 기원으로 소원을 바꿨어요. 정성값이 들었어요.']]]],
+['box','in','새 MD가 떴다','장바구니가 나를 부르고 있어요.',[
+ ['하나만 산다',.45,[5,'정말 하나만 샀어요! 자제력 상을 받았어요.'],[-4,'정신 차려 보니 세트로 샀어요.']],
+ ['종류별로 산다',.4,[7,'최애가 한 번에 나왔어요! 나머지는 좋은 값에 교환 완료.'],[-6,'같은 게 다섯 장 나왔어요. 이것도 운명.']],
+ ['사진만 구경한다',.7,[3,'눈으로 샀어요. 도토리 세 개를 아낀 기분!'],[-2,'구경하다 품절. 허전해서 간식을 먹었어요.']]]],
+['opera','in','오페라글라스가 사라졌다','내일 자리는 2층 맨 끝인데요?',[
+ ['방을 뒤집어엎는다',.6,[8,'겨울 코트 주머니에서 발견! 도토리도 한 줌 나왔어요.'],[-3,'못 찾고 방만 엉망이 됐어요.']],
+ ['대여한다',.75,[2,'생각보다 잘 보여요. 표정까지 다 봤어요!'],[-2,'초점 맞추다가 한 곡이 끝났어요.']],
+ ['마음의 눈으로 본다',.4,[6,'목소리만 들어도 표정이 보이는 경지에 올랐어요.'],[-3,'마음의 눈도 난시였어요.']]]],
+['ticket','in','재관람 카드 도장이 한 칸 남았다','한 번만 더 보면 완성이에요.',[
+ ['한 번 더 보러 간다',.65,[7,'도장 완성! 할인권과 뿌듯함을 얻었어요.'],[-4,'완성하자마자 새 카드를 받았어요. 회전문은 끝이 없어요.']],
+ ['고이 모셔 둔다',.5,[2,'액자에 넣으니 예뻐요.'],[-2,'다음 날 유효 기간이 끝났어요.']],
+ ['꼬리로 도장을 찍는다',.3,[6,'너무 귀여워서 봐줬어요.'],[-5,'들켰어요. 벌금으로 도토리를 냈어요.']]]],
+['note','in','넘버가 머리에서 안 떠난다','벌써 여섯 시간째 같은 소절이에요.',[
+ ['시원하게 열창한다',.45,[8,'이웃들이 창밖에서 기립 박수! 도토리가 날아왔어요.'],[-4,'고음에서 유리컵이 깨졌어요.']],
+ ['조용히 허밍만',.7,[3,'옆집에서 화음을 넣어 줬어요. 여기도 덕후였네!'],[-1,'허밍이 점점 커져서 혼났어요.']],
+ ['1인 전 배역 공연',.5,[6,'커튼콜까지 완벽했어요. 관객은 귤 세 개.'],[-3,'의상 갈아입다 이불에 걸려 넘어졌어요.']]]],
+['camera','in','커튼콜 사진이 전부 흔들렸다','300장 찍었는데 299장이 유령이에요.',[
+ ['한 장을 살려 본다',.6,[8,'인생 사진 탄생! 다들 저장해 갔어요.'],[-3,'보정하다 새벽이 됐어요. 도토리로 버텼어요.']],
+ ['흔들림도 예술이다',.5,[6,'"감성 미쳤다"는 댓글이 달렸어요.'],[-2,'"혹시 지진 났어요?"라는 댓글이 달렸어요.']],
+ ['눈에 담았으니 됐다',.75,[3,'마음속 사진은 흔들리지 않아요.'],[-1,'눈물 때문에 눈에 담은 것도 흐려요.']]]],
+['letter','in','편지를 쓰기로 했다','"안녕하세요" 다음 말이 생각나지 않아요.',[
+ ['솔직하게 쓴다',.7,[6,'한 번에 완성! 마음이 따뜻해져서 도토리도 따끈해요.'],[-2,'너무 솔직해서 다시 썼어요. 새벽 감성은 위험해요.']],
+ ['열 장을 꽉 채운다',.5,[7,'대작이 나왔어요. 덕친들이 읽고 울었어요.'],[-4,'아홉 장째에 잉크를 쏟았어요.']],
+ ['그림으로 대신한다',.55,[5,'귀여운 다람쥐 그림 완성!'],[-2,'다람쥐를 그렸는데 다들 감자래요.']]]],
+['phone','in','새벽 3시, 내일은 낮공','분명 11시에 누웠는데요.',[
+ ['지금 당장 잔다',.65,[5,'개운하게 일어나 제일 좋은 컨디션으로 봤어요!'],[-2,'자려고 하니 넘버가 재생돼요.']],
+ ['후기 하나만 더',.35,[7,'다음 볼 때 챙겨 볼 디테일을 알아냈어요!'],[-4,'하나만 더를 마흔 번 했어요.']],
+ ['밤새우고 간다',.35,[6,'첫차 타고 일등 도착! 캐스팅보드도 여유롭게 찍었어요.'],[-6,'암전될 때마다 같이 암전됐어요.']]]],
+['orange','in','"그거 저번에 본 거 아니야?"','가족의 날카로운 질문이 날아왔어요.',[
+ ['매일 다르다고 설명한다',.45,[7,'한 시간 설명 끝에 납득! 용돈 도토리를 받았어요.'],[-3,'"그래서 결말이 달라져?"에서 말문이 막혔어요.']],
+ ['같이 보러 가자고 한다',.6,[8,'새로운 덕후가 태어났어요! 이제 표는 두 장씩.'],[-4,'표값을 듣고 도망갔어요. 표는 두 장 남았어요.']],
+ ['못 들은 척 귤을 깐다',.7,[2,'평화가 찾아왔어요.'],[-1,'귤을 뺏겼어요.']]]],
+['ticket','in','통장이 말을 건다','"우리 얘기 좀 해."',[
+ ['진지하게 듣는다',.65,[5,'가계부를 썼더니 숨은 도토리가 나왔어요!'],[-2,'듣다가 울었어요. 휴지값이 들었어요.']],
+ ['티켓북을 보여 준다',.45,[7,'통장이 감동했어요. "행복했구나."'],[-4,'통장이 기절했어요.']],
+ ['알림을 끈다',.5,[3,'안 보면 없는 일이에요. 마음이 편해졌어요.'],[-4,'안 봐도 있는 일이었어요.']]]],
+['phone','in','차기작 소식 5분 전','"곧 공개됩니다" 한 줄에 심장이 멈췄어요.',[
+ ['경건하게 앉아 기다린다',.65,[7,'기다린 보람이 있어요! 이불 속에서 만세!'],[-2,'다섯 시간 뒤에 떴어요. 배가 고파졌어요.']],
+ ['단톡방에서 추리한다',.45,[8,'정답! 명탐정 다람쥐로 추대됐어요.'],[-3,'열두 작품을 불렀는데 다 틀렸어요.']],
+ ['미리 도토리를 저축한다',.8,[4,'미래의 내가 절을 할 거예요.'],[-1,'저축하러 가다 하나 흘렸어요.']]]],
+['sq','out','지방 사는 덕친이 올라왔다','"나 이틀에 네 번 봐. 재워 줘!"',[
+ ['이불을 내어 준다',.75,[7,'선물로 지역 특산 도토리를 한 상자 받았어요!'],[-3,'밤새 후기를 나누느라 간식이 동났어요.']],
+ ['나도 네 번 같이 본다',.4,[9,'인생 최고의 이틀! 함께라서 두 배로 행복해요.'],[-6,'행복했지만 도토리 단지가 가벼워졌어요.']]]]];
 const EVENTS=[
 ['crow','out','까마귀가 창문을 톡톡','배고픈 눈으로 도토리를 빤히 보고 있어요.',[
  ['하나 나눠 준다',.75,[6,'까마귀가 고맙다며 도토리를 잔뜩 물어다 줬어요!'],[-2,'친구들까지 데려와서 두 개 더 줬어요.']],
@@ -307,7 +372,7 @@ const IDLE=['이불 속에서 뒹굴뒹굴…','귤을 까먹는 중…','천장
 const HOURS=[['아침','#f9cda0','#ffe9a8'],['오전','#a9d3dc','#fff3cf'],['점심','#8cc6dc','#fff3cf'],['오후','#b5d3d2','#ffe9a8'],['해 질 녘','#e8836b','#ffd36b'],['저녁','#7d4460','#fff3dc'],['한밤중','#40304f','#fff3dc']];
 const $=i=>document.getElementById(i),KEY='winter-acorns';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const blank=()=>({catch:0,code:0,guard:0,eggs:[],done:false,cw:{},hint:3,best:0,santa:false,room:0});
+const blank=()=>({catch:0,code:0,guard:0,eggs:[],done:false,board:{},tips:3,best:0,santa:false,room:0});
 let S=blank();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const total=()=>S.catch+S.code+S.guard+S.eggs.length*4;
@@ -445,39 +510,43 @@ const cellsOf=w=>[...w[0]].map((c,i)=>(w[1]+(w[3]?i:0))*9+w[2]+(w[3]?0:i));
 const ANSWER={};for(const w of CROSS)cellsOf(w).forEach((k,i)=>ANSWER[k]=w[0][i]);
 const CELLS=Object.keys(ANSWER).map(Number);
 let W=0,at=0;
-const right=w=>cellsOf(w).every(k=>S.cw[k]===ANSWER[k]);
+const right=w=>cellsOf(w).every(k=>S.board[k]===ANSWER[k]);
 const locked=k=>CROSS.some(w=>cellsOf(w).includes(k)&&right(w));
 const allRight=()=>CROSS.every(right);
 $('cross').innerHTML='<svg aria-hidden="true"><use href="#apple"/></svg>'+CELLS.map(k=>`<button type="button" data-k="${k}" style="grid-area:${Math.floor(k/9)+1}/${k%9+1}"></button>`).join('');
-$('tray').innerHTML=[...TILES].map(c=>`<button type="button">${c}</button>`).join('');
-function pick(i){W=(i+CROSS.length)%CROSS.length;const c=cellsOf(CROSS[W]);at=c.find(k=>!S.cw[k])??c.find(k=>S.cw[k]!==ANSWER[k])??c[0];crossDraw()}
+/* 낱말마다 정답 글자에 다른 낱말의 글자를 섞어 14개를 보여줘요 */
+const TRAYS=CROSS.map((w,i)=>{const own=[...new Set(w[0])],rest=[...new Set(CROSS.filter(x=>x!==w).map(x=>x[0]).join('')+'이아고헥토르무영')].filter(c=>!own.includes(c)),mix=(a,k)=>a.map((c,j)=>[(c.charCodeAt(0)*(k+7)+j*31)%997,c]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  return mix([...own,...mix(rest,i).slice(0,14-own.length)],i+20).map(c=>`<button type="button">${c}</button>`).join('')});
+let shown=-1;
+function pick(i){W=(i+CROSS.length)%CROSS.length;const c=cellsOf(CROSS[W]);at=c.find(k=>!S.board[k])??c.find(k=>S.board[k]!==ANSWER[k])??c[0];crossDraw()}
 function crossDraw(){
   const w=CROSS[W],line=cellsOf(w),done=allRight();
   for(const b of $('cross').querySelectorAll('button')){
-    const k=+b.dataset.k,n=CROSS.find(x=>cellsOf(x)[0]===k),bad=!locked(k)&&CROSS.some(x=>cellsOf(x).includes(k)&&cellsOf(x).every(q=>S.cw[q])&&!right(x));
+    const k=+b.dataset.k,n=CROSS.find(x=>cellsOf(x)[0]===k),bad=!locked(k)&&CROSS.some(x=>cellsOf(x).includes(k)&&cellsOf(x).every(q=>S.board[q])&&!right(x));
     b.className=[locked(k)?'ok':bad?'no':'',!done&&line.includes(k)?'in':'',!done&&k===at?'at':''].join(' ');
-    b.textContent=S.cw[k]||'';if(n){const m=document.createElement('small');m.textContent=n[4];b.append(m)}
-    b.setAttribute('aria-label',`${Math.floor(k/9)+1}줄 ${k%9+1}칸 ${S.cw[k]||'빈칸'}`);
+    b.textContent=S.board[k]||'';if(n){const m=document.createElement('small');m.textContent=n[4];b.append(m)}
+    b.setAttribute('aria-label',`${Math.floor(k/9)+1}줄 ${k%9+1}칸 ${S.board[k]||'빈칸'}`);
   }
-  const full=line.every(k=>S.cw[k]);
+  const full=line.every(k=>S.board[k]);
   $('clue').innerHTML=done?'<b>모두 맞혔어요!</b>창고 선반에 사과를 올려뒀어요.':`<b>${w[3]?'세로':'가로'} ${w[4]}번, ${w[0].length}글자${right(w)?' 정답!':full?' 앗, 다시 볼까요?':''}</b>${w[5]}`;
+  if(shown!==W){shown=W;$('tray').innerHTML=TRAYS[W]}
   $('tray').hidden=$('erase').hidden=$('hint').hidden=done;$('again').hidden=!done;
-  $('hint').textContent=`한 글자 힌트 (${S.hint}번)`;$('hint').disabled=!S.hint;$('hint').style.opacity=S.hint?1:.5;
+  $('hint').textContent=`한 글자 힌트 (${S.tips}번)`;$('hint').disabled=!S.tips;$('hint').style.opacity=S.tips?1:.5;
 }
 function put(c){
   if(allRight())return;
-  const line=cellsOf(CROSS[W]);if(!locked(at))S.cw[at]=c;save();
+  const line=cellsOf(CROSS[W]);if(!locked(at))S.board[at]=c;save();
   if(allRight()){gain('code',25);toast('퍼즐 완성! 도토리 25개');crossDraw();return}
   if(right(CROSS[W])){let i=1;while(right(CROSS[(W+i)%CROSS.length]))i++;toast(`정답! ${CROSS[W][0]}`);pick(W+i);return}
-  at=line.slice(line.indexOf(at)+1).find(k=>!S.cw[k])??line.find(k=>!S.cw[k])??at;crossDraw();
+  at=line.slice(line.indexOf(at)+1).find(k=>!S.board[k])??line.find(k=>!S.board[k])??at;crossDraw();
 }
 $('cross').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,on=CROSS.map((w,i)=>i).filter(i=>cellsOf(CROSS[i]).includes(k));
   if(!on.includes(W)||(k===at&&on.length>1))W=on.find(i=>i!==W);at=k;crossDraw()};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b)put(b.textContent)};
-$('erase').onclick=()=>{const line=cellsOf(CROSS[W]);if(!S.cw[at]||locked(at)){const back=line.slice(0,line.indexOf(at)).reverse().find(k=>!locked(k));if(back!=null)at=back}if(!locked(at))delete S.cw[at];save();crossDraw()};
-$('hint').onclick=()=>{const line=cellsOf(CROSS[W]),k=S.cw[at]!==ANSWER[at]?at:line.find(q=>S.cw[q]!==ANSWER[q]);if(!S.hint||k==null)return;S.hint--;at=k;put(ANSWER[k])};
+$('erase').onclick=()=>{const line=cellsOf(CROSS[W]);if(!S.board[at]||locked(at)){const back=line.slice(0,line.indexOf(at)).reverse().find(k=>!locked(k));if(back!=null)at=back}if(!locked(at))delete S.board[at];save();crossDraw()};
+$('hint').onclick=()=>{const line=cellsOf(CROSS[W]),k=S.board[at]!==ANSWER[at]?at:line.find(q=>S.board[q]!==ANSWER[q]);if(!S.tips||k==null)return;S.tips--;at=k;put(ANSWER[k])};
 $('prevW').onclick=()=>pick(W-1);$('nextW').onclick=()=>pick(W+1);
-$('again').onclick=()=>{S.cw={};S.hint=3;save();pick(0)};
+$('again').onclick=()=>{S.board={};S.tips=3;save();pick(0)};
 
 /* 3. 화살 막기 */
 const gA=$('gArena');let dir=1,shield=null;
@@ -503,6 +572,8 @@ function guardRun(){
 }
 /* 4. 방구석 하루: 도토리 20개로 시작해 일곱 가지 일을 겪어요 */
 let stash=20,deck=[],hour=0;
+/* 연뮤덕 사건 4개와 일상 사건 3개를 뽑아요. 덜 본 사건부터 나와요 */
+const seen=new Map(),draw7=(list,n)=>list.map(e=>[(seen.get(e)||0)+Math.random(),e]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(([,e])=>(seen.set(e,(seen.get(e)||0)+1),e));
 const button=(t,fn,quiet)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(quiet)b.className='quiet';b.onclick=fn;$('roomC').append(b)};
 function tell(title,text,delta){$('roomT').innerHTML='<b></b><p></p>';$('roomT').firstChild.textContent=title;$('roomT').lastChild.textContent=text;
   if(delta!=null){const e=document.createElement('b');e.className=delta<0?'minus':'plus';e.textContent=delta?`도토리 ${delta>0?'+':'−'}${Math.abs(delta)}`:'도토리 그대로';$('roomT').append(e)}}
@@ -515,7 +586,7 @@ function guest(ev){$('guest').innerHTML=ev&&ev[1]==='out'?(ev[0]==='santaRide'?u
 function lazy(frames,ms){if(!calm)$('lazy').animate(frames,ms)}
 function roomHome(){stop();stash=20;hour=0;guest();roomDraw();$('roomC').replaceChildren();
   tell('오늘은 아무 데도 안 나갈 거야','도토리 20개로 하루를 보내요. 일곱 번의 선택으로 도토리를 지켜 주세요!');
-  button('빈둥거리기 시작',()=>{deck=[...EVENTS].sort(()=>Math.random()-.5).slice(0,7);idle()})}
+  button('빈둥거리기 시작',()=>{deck=[...draw7(FANS,4),...draw7(EVENTS,3)].sort(()=>Math.random()-.5);idle()})}
 function idle(){
   guest();roomDraw();$('roomC').replaceChildren();tell(IDLE[Math.floor(Math.random()*IDLE.length)],'');
   lazy([{transform:'none'},{transform:'translateY(5px)'},{transform:'none'}],1100);const run=roomRun;setTimeout(()=>{if(run===roomRun)happen()},1300);
